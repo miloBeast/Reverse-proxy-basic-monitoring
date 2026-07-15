@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+
+  appka1:
+    image: nginx:latest
+    container_name: appka1
+    volumes:
+      - ./appka1:/usr/share/nginx/html
+    
+  
+  appka2:
+    image: nginx:latest
+    container_name: appka2
+    volumes:
+      - ./appka2:/usr/share/nginx/html
+  
+  appka3:
+    image: nginx:latest
+    container_name: appka3
+    volumes:
+      - ./appka3:/usr/share/nginx/html
+  proxy:
+    image: nginx:latest
+    container_name: proxy
+    ports:
+      - "1020:80"
+    volumes:
+      - ./nginx_prox/default.conf:/etc/nginx/conf.d/default.conf
+      - ./authen:/etc/nginx/authen
+      - ./logs:/var/log/nginx
+    depends_on:
+      - appka1
+      - appka2
+      - appka3
